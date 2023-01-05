@@ -1,0 +1,2 @@
+- Arduino master controller (hitaguino)
+- RFID board
