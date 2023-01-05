@@ -12,4 +12,4 @@ Below you find some example hardware, which users successfully used with hitager
 ## Hitag2 v3.1
 
 ## Renault 285909828R (A2C53185186)
-https://user-images.githubusercontent.com/3058377/208693335-318406ee-5b86-4150-9296-a36abf5338df.png
+![RFID Reader using Renault 285909828R](https://user-images.githubusercontent.com/3058377/208693335-318406ee-5b86-4150-9296-a36abf5338df.png)
