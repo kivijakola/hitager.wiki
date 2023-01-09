@@ -2,18 +2,8 @@ The hitager RFID reader consists of two basic parts:
 - Arduino master controller (hitaguino)
 - RFID board with  [NXP PCF7991](https://www.farnell.com/datasheets/2353677.pdf)
 
-Both parts are connected with serial interface according to following diagram:
-  | PCF7991 Pin Name | Arduino Nano Pin | PCF7991 Pin Nr. |
-   | :------------: | :-----------: | :-------------:|
-   |      DOUT     |        D2      |      10        |
-   |      DIN      |        D7      |       9        |
-   |      CLK      |        D6      |       8        |
-   |      XTAL1    |     D3 / D9*   |       6        |
-   |      Mode     |       GND      |      5         |
-   |      VSS      |       GND      |      1         |
-   |      VDD      |    VCC / +5V   |      3         |
+The follwing two chapters provide descriptions for build your own reader.
 
-\* : For Arduino Mega 2560
 
 # Building Arduino master controller
 Supported Arduino Hardware: Arduino Nano / Arduino Mega2560
@@ -28,14 +18,42 @@ Supported Arduino Hardware: Arduino Nano / Arduino Mega2560
    **Hint:** It might be necessary to press and release the reset button on the araduino board shortly before upload process starts.
 # Building RFID board
 Hitager is designed for using a NXP PCF7991 base station IC. To build your own RFID board, almost every available PCB with PCF7991 ([Link to Datasheet](https://www.farnell.com/datasheets/2353677.pdf)) can be used. 
-Your can for example get a transponder reader from a car or buy a locksmith transonder tool like Hitag2 v3.1 or ZedBull.
+You can for example get a transponder reader from a car or buy a locksmith transonder tool like Hitag2 v3.1 or ZedBull.
+
+**Connection table:**
+ | PCF7991 Pin Name | PCF7991 Pin Nr. |Arduino Nano Pin | 
+   | :------------: | :-----------: | :-------------:|
+   |      DOUT     |     10         |        D2      |     
+   |      DIN      |      9         |        D7      |
+   |      CLK      |      8         |        D6      |
+   |      XTAL1    |      6         |     D3 / D9*   |
+   |      Mode     |      5         |       GND      |
+   |      VSS      |      1         |       GND      |
+   |      VDD      |      3         |    VCC / +5V   |
+
+\* : For Arduino Mega 2560
+
+* Connecting D3 is only required if the ABIC is not supplied with clock source (e.g. Crystal Oscillator) on the PCB. In this case, Arduino's clock output can be used.  
+* Separately connecting GND is only required if GND is not already connected via USB. In this case connect Arduino GND to PCB GND
+* If tool already containing a µC is reused (like ZedBull), it is necessary to "deactivate" it e.g. by tying the mikro's reset pin to GND
+
+**Footprint NXP PCF7991 Base Station IC:**
+
+<img src="https://github.com/kivijakola/hitager/blob/main/documentation/PCF7991_Footprint.JPG" width=20% height=20%>
+
+
+**Example Hardware:**
 
 Below you find some example hardware, which users successfully used with hitager. There are also some hints about the necessary modifications:
 
 ## Hitag2 v3.1
 
+* Connect Arduino according to table
+* Do not connect D3, as clock source is already present at the PCB
+* In order to stop the µC interfering with the ABIC, it must be held in Reset. This can be done by connecting µC's reset pin to GND
+* Connect the tool via USB in order to power it (wiring GND not necessary as it is provided by USB port)
 ## IProg RFID Adapter
-* Connect to Arduino according table below:
+Connect to Arduino according table below:
    | Arduino Nano Pin   | PCF7991 Pin Name | IPROG D-SUB PIN |
    | :------------: | :-----------: | :-------------: |
    |        D2      |      DOUT    |         5       |
@@ -47,7 +65,7 @@ Below you find some example hardware, which users successfully used with hitager
    
    \* : For Arduino Mega 2560
 
-* Hint: Bad HF circuit quality reported [here](https://github.com/kivijakola/hitager/issues/5#issuecomment-1370158192). This may affect the reading quality.
+  Hint: Bad HF circuit quality reported [here](https://github.com/kivijakola/hitager/issues/5#issuecomment-1370158192). This may affect the reading quality.
 ## Renault 285909828R (A2C53185186)
 ![RFID Reader using Renault 285909828R](https://user-images.githubusercontent.com/3058377/208693335-318406ee-5b86-4150-9296-a36abf5338df.png)
 Hint: Move the 0Ohm resistor in the red circle to the empty position right below
