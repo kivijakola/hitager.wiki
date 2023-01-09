@@ -42,18 +42,19 @@ You can for example get a transponder reader from a car or buy a locksmith trans
 <img src="https://github.com/kivijakola/hitager/blob/main/documentation/PCF7991_Footprint.JPG" width=20% height=20%>
 
 
-**Example Hardware:**
+## Example Hardware:
 
-Below you find some example hardware, which users successfully used with hitager. There are also some hints about the necessary modifications:
+Below you find some example hardware which users successfully used with hitager. You can also find some hints about the necessary modifications:
 
-## Hitag2 v3.1
+### Hitag2 v3.1
 
 * Connect Arduino according to table
 * Do not connect D3, as clock source is already present at the PCB
 * In order to stop the µC interfering with the ABIC, it must be held in Reset. This can be done by connecting µC's reset pin to GND
 * Connect the tool via USB in order to power it (wiring GND not necessary as it is provided by USB port)
-## IProg RFID Adapter
-Connect to Arduino according table below:
+### IProg RFID Adapter
+ - Adapter can be used without any modification on the PCB
+ - Connect to arduino according to table below:<br>
    | Arduino Nano Pin   | PCF7991 Pin Name | IPROG D-SUB PIN |
    | :------------: | :-----------: | :-------------: |
    |        D2      |      DOUT    |         5       |
@@ -65,7 +66,12 @@ Connect to Arduino according table below:
    
    \* : For Arduino Mega 2560
 
+     
+    
+      Schematic of the Iprog PCB:<br>
+      <a href="https://user-images.githubusercontent.com/82545992/183724661-752b45e0-bc28-4f21-9efb-90c9170f3230.png"><img src="https://user-images.githubusercontent.com/82545992/183724661-752b45e0-bc28-4f21-9efb-90c9170f3230.png" width=30% height=30%></a>
+  
   Hint: Bad HF circuit quality reported [here](https://github.com/kivijakola/hitager/issues/5#issuecomment-1370158192). This may affect the reading quality.
-## Renault 285909828R (A2C53185186)
+### Renault 285909828R (A2C53185186)
 ![RFID Reader using Renault 285909828R](https://user-images.githubusercontent.com/3058377/208693335-318406ee-5b86-4150-9296-a36abf5338df.png)
 Hint: Move the 0Ohm resistor in the red circle to the empty position right below
