@@ -7,5 +7,5 @@ This wiki shall serve as knowledge base for topics such as:
 * Usage of hitager
 * Practical workflow for producing car keys
 * [[Building your own hitager hardware]]
-* Technical background
+* [Technical background](https://github.com/kivijakola/hitager/wiki/Technical-Details)
 
